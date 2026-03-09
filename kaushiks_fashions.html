@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaushiks Fashions</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins, sans-serif;}
+body{background:#f5f5f5;color:#333;overflow-x:hidden;}
+
+header{
+  background:linear-gradient(90deg,#000,#444);
+  color:#fff;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+header h1{font-size:24px;letter-spacing:1px;}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin:0 15px;
+  font-weight:500;
+  transition:.3s;
+}
+nav a:hover{color:#ffcc00;}
+
+.hero{
+  height:85vh;
+  background:url('https://images.unsplash.com/photo-1521334884684-d80222895322') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  position:relative;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+}
+.hero-content{position:relative;z-index:2;}
+.hero h2{font-size:42px;margin-bottom:10px;}
+.hero p{font-size:18px;margin-bottom:20px;}
+.btn{
+  padding:12px 25px;
+  border:none;
+  background:#ffcc00;
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  border-radius:5px;
+  transition:.3s;
+}
+.btn:hover{background:#ffaa00;}
+
+.section{padding:60px 40px;text-align:center;}
+.section h2{font-size:32px;margin-bottom:30px;}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  overflow:hidden;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-5px);}
+.card img{width:100%;height:250px;object-fit:cover;}
+.card h3{padding:10px 0;}
+.price{color:#27ae60;font-weight:600;margin-bottom:10px;}
+.buy-btn{
+  background:#000;color:#fff;border:none;
+  padding:10px 20px;margin-bottom:15px;
+  cursor:pointer;border-radius:4px;
+}
+.buy-btn:hover{background:#333;}
+
+footer{
+  background:#111;color:#fff;
+  text-align:center;padding:20px;
+  margin-top:40px;
+}
+
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Kaushiks Fashions</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h2>Style That Defines You</h2>
+<p>Trendy • Stylish • Affordable</p>
+<button class="btn" onclick="scrollToProducts()">Shop Now</button>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2>Our Collection</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975922323-8f2d3d5a7c41">
+<h3>Men T-Shirt</h3>
+<p class="price">₹499</p>
+<button class="buy-btn" onclick="order('Men T-Shirt')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520974735194-19c5a7f0b2aa">
+<h3>Women Dress</h3>
+<p class="price">₹899</p>
+<button class="buy-btn" onclick="order('Women Dress')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516822003754-cca485356ecb">
+<h3>Kids Wear</h3>
+<p class="price">₹599</p>
+<button class="buy-btn" onclick="order('Kids Wear')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+<h3>Jeans</h3>
+<p class="price">₹1199</p>
+<button class="buy-btn" onclick="order('Jeans')">Order</button>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="contact">
+<h2>Contact Us</h2>
+<p>📞 Phone: 9050825444</p>
+<p>📍 Kaushiks Fashions, India</p>
+</section>
+
+<footer>
+<p>© 2026 Kaushiks Fashions | All Rights Reserved</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919050825444" target="_blank">WhatsApp</a>
+
+<script>
+function scrollToProducts(){
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function order(product){
+  let phone="919050825444";
+  let msg="Hello, I want to order "+product+" from Kaushiks Fashions.";
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+}
+</script>
+
+</body>
+</html>
